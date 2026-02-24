@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giá Trị Thặng Dư - Khám Phá Công Việc</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #e5e5e5;
+        }
+        h1, h2, h3, .marx-heading {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #ff0040 0%, #ff4d00 50%, #ffaa00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 0, 64, 0.3);
+        }
+        .exploitation-bar {
+            background: linear-gradient(90deg, #22c55e 0%, #eab308 50%, #ef4444 100%);
+        }
+        .theory-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 1px solid #333;
+        }
+        .search-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #333;
+            transition: all 0.3s;
+        }
+        .search-input:focus {
+            border-color: #ff0040;
+            background: rgba(255, 0, 64, 0.05);
+            outline: none;
+        }
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+        @keyframes pulse-red {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 0, 64, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(255, 0, 64, 0.6); }
+        }
+        .pulse-effect {
+            animation: pulse-red 2s infinite;
+        }
+        .modal {
+            backdrop-filter: blur(10px);
+        }
+        .category-badge {
+            transition: all 0.2s;
+        }
+        .category-badge:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+
+    <!-- Hero Section -->
+    <div class="relative overflow-hidden bg-black min-h-screen flex items-center justify-center">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ff0040\' fill-opacity=\'0.1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <div class="inline-block mb-4 px-4 py-1 rounded-full border border-red-500/30 bg-red-500/10 text-red-400 text-sm font-medium">
+                Lý luận Kinh tế Chính trị
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                <span class="gradient-text">GIÁ TRỊ THẶNG DƯ</span>
+                <br>
+                <span class="text-white text-3xl md:text-5xl font-light">trong Nền Kinh Tế Thị Trường</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed">
+                Khám phá cơ chế bóc lột lao động qua lăng kính C.Mác. 
+                Phân tích chênh lệch giữa giá trị lao động và giá trị hàng hóa.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4 text-sm text-gray-500">
+                <span class="flex items-center gap-2"><span class="w-2 h-2 bg-red-500 rounded-full"></span>Phân tích Thu nhập</span>
+                <span class="flex items-center gap-2"><span class="w-2 h-2 bg-orange-500 rounded-full"></span>Tỷ suất Lợi nhuận</span>
+                <span class="flex items-center gap-2"><span class="w-2 h-2 bg-yellow-500 rounded-full"></span>Mức độ Bóc lột</span>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0a0a0a] to-transparent"></div>
+    </div>
+
+    <!-- Theory Section -->
+    <div class="container mx-auto px-6 py-16">
+        <div class="grid md:grid-cols-3 gap-8 mb-16">
+            <div class="theory-card p-6 rounded-2xl">
+                <div class="w-12 h-12 bg-red-500/20 rounded-lg flex items-center justify-center mb-4 text-red-400 text-2xl">1</div>
+                <h3 class="text-xl font-bold mb-3 text-white">Giá Trị Hàng Hóa</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Giá trị do lao động tạo ra, tỷ lệ thuận với thời gian lao động xã hội cần thiết. 
+                    <span class="text-red-400">W = c + v + m</span>
+                </p>
+            </div>
+            <div class="theory-card p-6 rounded-2xl">
+                <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center mb-4 text-orange-400 text-2xl">2</div>
+                <h3 class="text-xl font-bold mb-3 text-white">Giá Trị Thặng Dư (m)</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Phần giá trị lao động tạo ra vượt quá giá trị sức lao động (v). 
+                    <span class="text-orange-400">m = W - (c + v)</span>
+                </p>
+            </div>
+            <div class="theory-card p-6 rounded-2xl">
+                <div class="w-12 h-12 bg-yellow-500/20 rounded-lg flex items-center justify-center mb-4 text-yellow-400 text-2xl">3</div>
+                <h3 class="text-xl font-bold mb-3 text-white">Tỷ Suất Bóc Lột</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Tỷ lệ giữa giá trị thặng dư và vốn biến đổi (tiền lương).
+                    <span class="text-yellow-400">m' = m/v × 100%</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Formula Display -->
+        <div class="bg-gradient-to-r from-red-900/20 to-orange-900/20 border border-red-500/20 rounded-3xl p-8 mb-16 text-center">
+            <h3 class="text-lg text-gray-400 mb-4 uppercase tracking-widest">Công thức cốt lõi</h3>
+            <div class="text-3xl md:text-5xl font-mono font-bold text-white mb-4">
+                <span class="text-red-400">m</span> = 
+                <span class="text-blue-400">Tổng giá trị</span> − (
+                <span class="text-gray-400">Tư liệu SX</span> + 
+                <span class="text-green-400">Lương</span>)
+            </div>
+            <p class="text-gray-500 mt-4">Trong đó m là giá trị thặng dư bị tư bản chiếm đoạt</p>
+        </div>
+    </div>
+
+    <!-- Interactive Job Explorer -->
+    <div class="container mx-auto px-6 py-16 bg-neutral-900/50 rounded-3xl mb-16">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold mb-4 gradient-text">Khám Phá Công Việc</h2>
+            <p class="text-gray-400 mb-2">Tìm kiếm và phân tích mức độ giá trị thặng dư trong các ngành nghề</p>
+            <p class="text-sm text-gray-500">Hiện có <span id="jobCount" class="text-red-400 font-bold">0</span> nghề trong cơ sở dữ liệu</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="max-w-2xl mx-auto mb-8 relative">
+            <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="Tìm kiếm công việc (VD: Bác sĩ, Công nhân, TikToker...)" 
+                class="search-input w-full px-6 py-4 rounded-full text-white text-lg pl-14"
+            >
+            <svg class="absolute left-5 top-1/2 transform -translate-y-1/2 w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+        </div>
+
+        <!-- Filter Tags -->
+        <div class="flex flex-wrap justify-center gap-3 mb-12" id="filterContainer">
+            <button class="filter-btn px-4 py-2 rounded-full bg-red-500/20 text-red-400 border border-red-500/30 hover:bg-red-500/30 transition active category-badge" data-filter="all">Tất cả</button>
+            <button class="filter-btn px-4 py-2 rounded-full bg-neutral-800 text-gray-400 border border-neutral-700 hover:bg-neutral-700 transition category-badge" data-filter="tech">Công nghệ</button>
+            <button class="filter-btn px-4 py-2 rounded-full bg-neutral-800 text-gray-400 border border-neutral-700 hover:bg-neutral-700 transition category-badge" data-filter="manual">Lao động chân tay</button>
+            <button class="filter-btn px-4 py-2 rounded-full bg-neutral-800 text-gray-400 border border-neutral-700 hover:bg-neutral-700 transition category-badge" data-filter="service">Dịch vụ</button>
+            <button class="filter-btn px-4 py-2 rounded-full bg-neutral-800 text-gray-400 border border-neutral-700 hover:bg-neutral-700 transition category-badge" data-filter="creative">Sáng tạo</button>
+            <button class="filter-btn px-4 py-2 rounded-full bg-neutral-800 text-gray-400 border border-neutral-700 hover:bg-neutral-700 transition category-badge" data-filter="healthcare">Y tế</button>
+            <button class="filter-btn px-4 py-2 rounded-full bg-neutral-800 text-gray-400 border border-neutral-700 hover:bg-neutral-700 transition category-badge" data-filter="finance">Tài chính</button>
+            <button class="filter-btn px-4 py-2 rounded-full bg-neutral-800 text-gray-400 border border-neutral-700 hover:bg-neutral-700 transition category-badge" data-filter="education">Giáo dục</button>
+            <button class="filter-btn px-4 py-2 rounded-full bg-neutral-800 text-gray-400 border border-neutral-700 hover:bg-neutral-700 transition category-badge" data-filter="agriculture">Nông nghiệp</button>
+        </div>
+
+        <!-- Job Grid -->
+        <div id="jobGrid" class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Jobs will be injected here by JavaScript -->
+        </div>
+
+        <div id="noResults" class="hidden text-center py-12 text-gray-500">
+            <p class="text-xl">Không tìm thấy công việc phù hợp</p>
+        </div>
+    </div>
+
+    <!-- Analysis Dashboard -->
+    <div class="container mx-auto px-6 py-16">
+        <h2 class="text-3xl font-bold mb-8 text-center">Phân tích Theo Ngành</h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-neutral-900 rounded-2xl p-6 border border-neutral-800">
+                <h3 class="text-xl font-bold mb-6 text-white">Tỷ Suất Giá Trị Thặng Dư Trung Bình</h3>
+                <div class="space-y-4" id="industryStats">
+                    <!-- Stats injected by JS -->
+                </div>
+            </div>
+            
+            <div class="bg-neutral-900 rounded-2xl p-6 border border-neutral-800">
+                <h3 class="text-xl font-bold mb-6 text-white">Phân bố Giá trị Thặng dư</h3>
+                <div class="space-y-4" id="distributionStats">
+                    <!-- Distribution stats -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-neutral-800 py-12 mt-16">
+        <div class="container mx-auto px-6 text-center text-gray-500">
+            <p class="mb-4">Nghiên cứu dựa trên <span class="text-red-400">"Tư bản luận"</span> - C.Mác (1867)</p>
+            <p class="text-sm">Trang web mang tính chất học thuật và giáo dục | © 2026</p>
+        </div>
+    </footer>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden modal bg-black/80 flex items-center justify-center p-4">
+        <div class="bg-neutral-900 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-neutral-700 shadow-2xl">
+            <div class="p-8" id="modalContent">
+                <!-- Content injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Extended Job Database - 30 jobs across diverse sectors
+        const jobs = [
+            // CÔNG NGHỆ (Tech)
+            {
+                id: 1,
+                title: "Lập trình viên Phần mềm",
+                category: "tech",
+                salary: 25000000,
+                revenuePerEmployee: 800000000,
+                capitalIntensity: "high",
+                description: "Sản xuất phần mềm - hàng hóa phi vật chất với chi phí tái sản xuất gần như bằng 0 sau lần đầu.",
+                exploitationRate: 220,
+                workingHours: 8,
+                intensity: "Trung bình-Cao",
+                surplusAnalysis: "Trong ngành công nghệ, giá trị thặng dư đến từ độc quyền sở hữu trí tuệ. Một phần mềm tạo ra một lần có thể bán vô hạn lần, tạo ra giá trị thặng dư khổng lồ (siêu lợi nhuận) mà không cần lao động trực tiếp thêm.",
+                factors: ["Sở hữu trí tuệ", "Quy mô thị trường", "Hiệu ứng mạng"]
+            },
+            {
+                id: 2,
+                title: "Kỹ sư AI/Machine Learning",
+                category: "tech",
+                salary: 45000000,
+                revenuePerEmployee: 1200000000,
+                capitalIntensity: "very-high",
+                description: "Phát triển mô hình AI - tư bản hóa dữ liệu và tri thức tập thể.",
+                exploitationRate: 167,
+                workingHours: 9,
+                intensity: "Cao",
+                surplusAnalysis: "AI là đỉnh cao của bóc lột dữ liệu: khai thác dữ liệu miễn phí từ người dùng, huấn luyện mô hình, sau đó bán lại quyền truy cập. Giá trị thặng dư đến từ việc tư hữu hóa tri thức chung của nhân loại.",
+                factors: ["Dữ liệu miễn phí", "Độc quyền thuật toán", "Tích lũy tài sản số"]
+            },
+            {
+                id: 3,
+                title: "Quản trị viên Hệ thống",
+                category: "tech",
+                salary: 20000000,
+                revenuePerEmployee: 400000000,
+                capitalIntensity: "high",
+                description: "Duy trì hạ tầng số - lao động 'vô hình' nhưng thiết yếu.",
+                exploitationRate: 100,
+                workingHours: 24,
+                intensity: "Cao",
+                surplusAnalysis: "Lao động bảo trì thường bị định giá thấp vì không tạo ra sản phẩm mới, nhưng lại tạo điều kiện cho toàn bộ quá trình sản xuất giá trị. Giá trị thặng dư qua việc 'luôn sẵn sàng' 24/7.",
+                factors: ["Tính liên tục", "Rủi ro hệ thống", "Chuyên môn đặc thù"]
+            },
+            
+            // LAO ĐỘNG CHÂN TAY (Manual)
+            {
+                id: 4,
+                title: "Công nhân May mặc",
+                category: "manual",
+                salary: 7000000,
+                revenuePerEmployee: 150000000,
+                capitalIntensity: "medium",
+                description: "Lao động chân tay trong dây chuyền sản xuất hàng tiêu dùng.",
+                exploitationRate: 114,
+                workingHours: 10,
+                intensity: "Cao",
+                surplusAnalysis: "Giá trị thặng dư tuyệt đối qua kéo dài thời gian lao động (10-12h/ngày) và tăng cường độ lao động. Tỷ suất lợi nhuận cao nhờ giá bán trên thị trường toàn cầu cao gấp nhiều lần chi phí sản xuất.",
+                factors: ["Thời gian làm thêm", "Năng suất dây chuyền", "Giá thị trường"]
+            },
+            {
+                id: 5,
+                title: "Công nhân Xây dựng",
+                category: "manual",
+                salary: 10000000,
+                revenuePerEmployee: 250000000,
+                capitalIntensity: "high",
+                description: "Lao động thể chất trong sản xuất bất động sản - ngành có tính chu kỳ cao.",
+                exploitationRate: 150,
+                workingHours: 9,
+                intensity: "Rất cao",
+                surplusAnalysis: "Ngành xây dựng kết hợp bóc lột thời gian (làm thêm giờ) và cường độ cao (làm việc dưới thời tiết khắc nghiệt). Giá trị thặng dư còn đến từ chênh lệch giá đất và quy hoạch.",
+                factors: ["Thời tiết khắc nghiệt", "Rủi ro tai nạn", "Chu kỳ bất động sản"]
+            },
+            {
+                id: 6,
+                title: "Thợ Hàn/Thợ Cơ khí",
+                category: "manual",
+                salary: 12000000,
+                revenuePerEmployee: 300000000,
+                capitalIntensity: "high",
+                description: "Lao động kỹ thuật lành nghề trong sản xuất công nghiệp.",
+                exploitationRate: 150,
+                workingHours: 9,
+                intensity: "Cao",
+                surplusAnalysis: "Lao động lành nghề tạo ra giá trị thặng dư phức tạp: vừa là lao động trừu tượng (tạo giá trị mới), vừa chuyển giao giá trị từ dụng cụ lao động. Tuy nhiên, tay nghề thường không được đền bù xứng đáng.",
+                factors: ["Kỹ năng đặc thù", "Nguy hiểm nghề nghiệp", "Tự động hóa dần"]
+            },
+            {
+                id: 7,
+                title: "Lái xe Tải/Container",
+                category: "manual",
+                salary: 15000000,
+                revenuePerEmployee: 600000000,
+                capitalIntensity: "very-high",
+                description: "Vận chuyển hàng hóa - xương sống của logistics toàn cầu.",
+                exploitationRate: 300,
+                workingHours: 12,
+                intensity: "Cao",
+                surplusAnalysis: "Vận tải đường dài tạo giá trị thặng dư qua việc 'rút ngắn thời gian lưu thông' của hàng hóa. Tuy nhiên, tài xế chịu cô lập xã hội, rủi ro cao, trong khi chủ hưởng lợi từ tốc độ lưu thông.",
+                factors: ["Thời gian vận chuyển", "Rủi ro giao thông", "Cô lập xã hội"]
+            },
+            
+            // DỊCH VỤ (Service)
+            {
+                id: 8,
+                title: "Tài xế Công nghệ (Grab, Be)",
+                category: "service",
+                salary: 12000000,
+                revenuePerEmployee: 45000000,
+                capitalIntensity: "low",
+                description: "Lao động dịch vụ nền tảng số - tự sở hữu phương tiện sản xuất (xe máy).",
+                exploitationRate: 73,
+                workingHours: 12,
+                intensity: "Cao",
+                surplusAnalysis: "Mô hình 'bóc lột qua nền tảng'. Tài xế tự chịu chi phí phương tiện, nhiên liệu, rủi ro. Nền tảng thu phí 20-30% giá trị giao dịch mà không tạo ra giá trị vật chất, chỉ điều phối thông tin.",
+                factors: ["Phí nền tảng", "Chi phí tự chịu", "Thời gian chờ"]
+            },
+            {
+                id: 9,
+                title: "Nhân viên Bán hàng (Retail)",
+                category: "service",
+                salary: 8000000,
+                revenuePerEmployee: 400000000,
+                capitalIntensity: "high",
+                description: "Thực hiện 'bước nhảy cuối cùng' của hàng hóa - chuyển hóa giá trị thành tiền.",
+                exploitationRate: 400,
+                workingHours: 10,
+                intensity: "Trung bình",
+                surplusAnalysis: "Bán lẻ tạo ra giá trị thặng dư qua 'thời gian lưu thông' - biến hàng hóa thành tiền. Nhân viên chịu áp lực doanh số, làm việc cuối tuần, trong khi giá trị thặng dư đến từ chênh lệch giá mua bán.",
+                factors: ["Áp lực doanh số", "Thời gian linh hoạt", "Chênh lệch giá"]
+            },
+            {
+                id: 10,
+                title: "Nhân viên Bảo vệ",
+                category: "service",
+                salary: 7000000,
+                revenuePerEmployee: 84000000,
+                capitalIntensity: "low",
+                description: "Lao động 'bảo vệ giá trị' - sản xuất ra an ninh nhưng hàng hóa hóa.",
+                exploitationRate: 20,
+                workingHours: 12,
+                intensity: "Thấp",
+                surplusAnalysis: "An ninh là lao động 'cần thiết' cho tái sản xuất nhưng không tạo ra giá trị mới. Giá trị thặng dư thấp vì đây là lao động 'không sản xuất' theo nghĩa hẹp, chỉ bảo vệ tài sản có sẵn.",
+                factors: ["Thời gian rảnh", "Rủi ro pháp lý", "Không tạo giá trị mới"]
+            },
+            {
+                id: 11,
+                title: "Nhân viên Nhà hàng/Khách sạn",
+                category: "service",
+                salary: 6000000,
+                revenuePerEmployee: 180000000,
+                capitalIntensity: "high",
+                description: "Lao động trong ngành 'hàng hóa hóa trải nghiệm'.",
+                exploitationRate: 200,
+                workingHours: 10,
+                intensity: "Cao",
+                surplusAnalysis: "F&B và khách sạn tạo ra giá trị thặng dư qua 'cường độ cảm xúc' - ép buộc nụ cười, thái độ phục vụ. Đây là bóc lột 'lao động cảm xúc' (emotional labor) ngoài lao động thể chất.",
+                factors: ["Lao động cảm xúc", "Thời gian cao điểm", "Tiền tip không ổn định"]
+            },
+            
+            // SÁNG TẠO (Creative)
+            {
+                id: 12,
+                title: "Nhân viên Marketing",
+                category: "creative",
+                salary: 15000000,
+                revenuePerEmployee: 300000000,
+                capitalIntensity: "low",
+                description: "Tạo ra giá trị ảo qua thương hiệu và ý thức người tiêu dùng.",
+                exploitationRate: 190,
+                workingHours: 8,
+                intensity: "Trung bình",
+                surplusAnalysis: "Marketing tạo ra 'giá trị ảo' (fictitious value) - chênh lệch giữa giá trị sử dụng thực và giá trị trao đổi được thổi phồng qua ý thức xã hội. Đây là dạng giá trị thặng dư đặc biệt trong chủ nghĩa tư bản hiện đại.",
+                factors: ["Giá trị thương hiệu", "Tâm lý học đám đông", "Độc quyền thông tin"]
+            },
+            {
+                id: 13,
+                title: "Nhà thiết kế Đồ họa",
+                category: "creative",
+                salary: 14000000,
+                revenuePerEmployee: 120000000,
+                capitalIntensity: "low",
+                description: "Lao động sáng tạo - sản xuất hàng hóa văn hóa.",
+                exploitationRate: 86,
+                workingHours: 9,
+                intensity: "Trung bình",
+                surplusAnalysis: "Bản chất kép: Vừa là lao động cụ thể (tạo ra sản phẩm cụ thể), vừa là lao động trừu tượng (tạo ra giá trị). Tuy nhiên, với AI generative hiện nay, giá trị thặng dư chuyển dịch sang sở hữu dữ liệu và thuật toán.",
+                factors: ["Sở hữu dữ liệu", "Bản quyền", "AI thay thế"]
+            },
+            {
+                id: 14,
+                title: "TikToker/Content Creator",
+                category: "creative",
+                salary: 20000000,
+                revenuePerEmployee: 500000000,
+                capitalIntensity: "low",
+                description: "Lao động 'vui chơi' bị hàng hóa hóa - sản xuất nội dung và chú ý.",
+                exploitationRate: 240,
+                workingHours: 12,
+                intensity: "Cao",
+                surplusAnalysis: "Mô hình 'bóc lột chú ý' (attention economy): người xem bị bán cho quảng cáo. Creator tạo ra giá trị thặng dư qua việc giữ chân thời gian người dùng, nhưng phụ thuộc hoàn toàn vào thuật toán nền tảng.",
+                factors: ["Thuật toán nền tảng", "Thời gian chú ý", "Không ổn định"]
+            },
+            {
+                id: 15,
+                title: "Kiến trúc sư",
+                category: "creative",
+                salary: 22000000,
+                revenuePerEmployee: 350000000,
+                capitalIntensity: "medium",
+                description: "Lao động trí óc lai ghép giữa nghệ thuật và kỹ thuật.",
+                exploitationRate: 59,
+                workingHours: 9,
+                intensity: "Cao",
+                surplusAnalysis: "Kiến trúc tạo ra giá trị thặng dư qua độc quyền thiết kế và quy hoạch. Tuy nhiên, ngành này có xu hướng 'làm việc miễn phí' (internship) để tích lũy 'vốn văn hóa', làm giảm giá trị sức lao động thực.",
+                factors: ["Vốn văn hóa", "Quy hoạch đô thị", "Làm việc miễn phí"]
+            },
+            
+            // Y TẾ (Healthcare)
+            {
+                id: 16,
+                title: "Bác sĩ Đa khoa",
+                category: "healthcare",
+                salary: 30000000,
+                revenuePerEmployee: 600000000,
+                capitalIntensity: "very-high",
+                description: "Lao động chăm sóc sức khỏe - tái sản xuất sức lao động quan trọng nhất.",
+                exploitationRate: 100,
+                workingHours: 10,
+                intensity: "Rất cao",
+                surplusAnalysis: "Y tế là lao động 'cần thiết' cho tái sản xuất sức lao động, nhưng trong tư nhân hóa, nó tạo ra giá trị thặng dư qua độc quyền thông tin y khoa và công nghệ điều trị. Bác sĩ chịu trách nhiệm pháp lý cao nhưng không kiểm soát phương tiện sản xuất (bệnh viện, thuốc).",
+                factors: ["Độc quyền thông tin", "Trách nhiệm pháp lý", "Tư nhân hóa y tế"]
+            },
+            {
+                id: 17,
+                title: "Điều dưỡng/Y tá",
+                category: "healthcare",
+                salary: 10000000,
+                revenuePerEmployee: 200000000,
+                capitalIntensity: "high",
+                description: "Lao động chăm sóc bị định giá thấp dù thiết yếu.",
+                exploitationRate: 100,
+                workingHours: 12,
+                intensity: "Cao",
+                surplusAnalysis: "Điều dưỡng là ví dụ điển hình của 'lao động chăm sóc' bị định giá thấp trong kinh tế thị trường. Giá trị thặng dư cao vì tỷ lệ bệnh nhân/điều dưỡng cao, làm việc ca đêm, trong khi lương không tương xứng gánh nặng.",
+                factors: ["Ca đêm liên tục", "Tỷ lệ bệnh nhân cao", "Lao động chăm sóc"]
+            },
+            {
+                id: 18,
+                title: "Dược sĩ Bệnh viện",
+                category: "healthcare",
+                salary: 18000000,
+                revenuePerEmployee: 800000000,
+                capitalIntensity: "very-high",
+                description: "Phân phối và tư vấn thuốc - khâu trung gian quan trọng.",
+                exploitationRate: 344,
+                workingHours: 8,
+                intensity: "Trung bình",
+                surplusAnalysis: "Ngành dược tạo ra giá trị thặng dư khổng lồ qua độc quyền bằng sáng chế và chênh lệch giá thuốc. Dược sĩ là người thực hiện 'bước nhảy' cuối cùng, nhưng giá trị thặng dư chủ yếu thuộc về công ty dược phẩm.",
+                factors: ["Bằng sáng chế thuốc", "Chênh lệch giá", "Quyền lực y tế"]
+            },
+            
+            // TÀI CHÍNH (Finance)
+            {
+                id: 19,
+                title: "Nhân viên Ngân hàng",
+                category: "finance",
+                salary: 20000000,
+                revenuePerEmployee: 1500000000,
+                capitalIntensity: "very-high",
+                description: "Trung gian tài chính - tạo ra lợi nhuận từ tiền tệ.",
+                exploitationRate: 650,
+                workingHours: 8,
+                intensity: "Cao",
+                surplusAnalysis: "Ngân hàng tạo ra 'lợi nhuận pháp sinh' (fictitious profit) từ chênh lệch lãi suất và phí dịch vụ. Đây là dạng giá trị thặng dư đặc biệt: không từ sản xuất mà từ phân phối lại giá trị đã tạo ra trong các ngành khác.",
+                factors: ["Chênh lệch lãi suất", "Phí dịch vụ", "Đòn bẩy tài chính"]
+            },
+            {
+                id: 20,
+                title: "Chuyên viên Chứng khoán",
+                category: "finance",
+                salary: 35000000,
+                revenuePerEmployee: 3000000000,
+                capitalIntensity: "very-high",
+                description: "Giao dịch tài sản ảo - đỉnh cao của tư bản tài chính.",
+                exploitationRate: 757,
+                workingHours: 10,
+                intensity: "Rất cao",
+                surplusAnalysis: "Chứng khoán là 'tư bản tưởng tượng' (fictitious capital) thuần túy. Lợi nhuận đến từ chênh lệch giá và phí giao dịch, hoàn toàn tách rời sản xuất thực. Đây là dạng bóc lột gián tiếp qua hệ thống tài chính.",
+                factors: ["Biến động thị trường", "Phí giao dịch", "Thông tin nội bộ"]
+            },
+            {
+                id: 21,
+                title: "Nhân viên Bảo hiểm",
+                category: "finance",
+                salary: 15000000,
+                revenuePerEmployee: 600000000,
+                capitalIntensity: "high",
+                description: "Quản lý rủi ro xã hội - tư bản hóa sự bất trắc.",
+                exploitationRate: 300,
+                workingHours: 8,
+                intensity: "Trung bình",
+                surplusAnalysis: "Bảo hiểm tạo ra giá trị thặng dư từ 'quỹ dự phòng' - tập hợp tiền của nhiều người, đầu tư sinh lời, trả lại một phần khi có rủi ro. Lợi nhuận từ chênh lệch đầu tư và tỷ lệ bồi thường thực tế.",
+                factors: ["Quỹ dự phòng", "Đầu tư tái bảo hiểm", "Tỷ lệ bồi thường"]
+            },
+            
+            // GIÁO DỤC (Education)
+            {
+                id: 22,
+                title: "Giáo viên Công lập",
+                category: "education",
+                salary: 12000000,
+                revenuePerEmployee: 0,
+                capitalIntensity: "high",
+                description: "Tái sản xuất sức lao động - lao động 'công cộng'.",
+                exploitationRate: 0,
+                workingHours: 8,
+                intensity: "Trung bình",
+                surplusAnalysis: "Giáo dục công lập nằm ngoài logic thị trường trực tiếp, tạo ra 'sức lao động tương lai' cho toàn xã hội. Không có giá trị thặng dư trực tiếp, nhưng tạo điều kiện cho bóc lột sau này trong sản xuất.",
+                factors: ["Tái sản xuất xã hội", "Vốn nhân lực", "Không sinh lời trực tiếp"]
+            },
+            {
+                id: 23,
+                title: "Giáo viên Dạy thêm/Tư nhân",
+                category: "education",
+                salary: 20000000,
+                revenuePerEmployee: 60000000,
+                capitalIntensity: "low",
+                description: "Giáo dục thương mại hóa - bán kiến thức như hàng hóa.",
+                exploitationRate: 20,
+                workingHours: 6,
+                intensity: "Trung bình",
+                surplusAnalysis: "Trường hợp đặc biệt: Giáo dục tái sản xuất ra sức lao động (người học). Tuy nhiên, trong dạy thêm thương mại, giá trị thặng dư đến từ khan hiếm thông tin và lo âu của phụ huynh (tâm lý học) hơn là giá trị lao động thực.",
+                factors: ["Khan hiếm thông tin", "Lo âu xã hội", "Vốn văn hóa"]
+            },
+            {
+                id: 24,
+                title: "Giảng viên Đại học",
+                category: "education",
+                salary: 25000000,
+                revenuePerEmployee: 120000000,
+                capitalIntensity: "high",
+                description: "Sản xuất tri thức và bằng cấp - 'hàng hóa hóa' giáo dục đại học.",
+                exploitationRate: 80,
+                workingHours: 8,
+                intensity: "Cao",
+                surplusAnalysis: "Đại học tư thục tạo ra giá trị thặng dư qua việc bán 'bằng cấp' như hàng hóa. Giảng viên thực hiện cả nghiên cứu (tạo tri thức mới) và giảng dạy, nhưng quyền sở hữu tri thức thuộc về nhà trường.",
+                factors: ["Phí học đường", "Nghiên cứu công bố", "Bằng cấp như hàng hóa"]
+            },
+            
+            // NÔNG NGHIỆP (Agriculture)
+            {
+                id: 25,
+                title: "Nông dân Trồng lúa",
+                category: "agriculture",
+                salary: 5000000,
+                revenuePerEmployee: 60000000,
+                capitalIntensity: "medium",
+                description: "Sản xuất lương thực - ngành cơ bản nhưng bị bóc lột qua thương lái.",
+                exploitationRate: 20,
+                workingHours: 10,
+                intensity: "Cao",
+                surplusAnalysis: "Nông nghiệp nhỏ lẻ tạo ra giá trị thặng dư thấp nhưng bị bóc lột qua nhiều tầng: thương lái, nhà máy xay xát, siêu thị. Giá trị thực bị chiếm đoạt qua chênh lệch giá đầu ra-đầu vào, không phải qua quan hệ lao động trực tiếp.",
+                factors: ["Thương lái", "Giá đầu vào", "Thời tiết"]
+            },
+            {
+                id: 26,
+                title: "Công nhân Nhà máy Chế biến Thực phẩm",
+                category: "agriculture",
+                salary: 8000000,
+                revenuePerEmployee: 400000000,
+                capitalIntensity: "high",
+                description: "Công nghiệp hóa nông sản - biến nông phẩm thành hàng hóa công nghiệp.",
+                exploitationRate: 400,
+                workingHours: 10,
+                intensity: "Cao",
+                surplusAnalysis: "Chế biến thực phẩm tạo ra giá trị thặng dư khổng lồ qua việc mua nông sản giá rẻ, bán sản phẩm chế biến giá cao. Công nhân chịu điều kiện vệ sinh khắc nghiệt, làm việc mùa vụ cao điểm.",
+                factors: ["Mùa vụ", "Bảo quản lạnh", "Chênh lệch giá nông sản"]
+            },
+            {
+                id: 27,
+                title: "Thợ Nuôi trồng Thủy sản Công nghiệp",
+                category: "agriculture",
+                salary: 9000000,
+                revenuePerEmployee: 300000000,
+                capitalIntensity: "high",
+                description: "Sản xuất thực phẩm protein - tư bản hóa nông nghiệp thủy sản.",
+                exploitationRate: 233,
+                workingHours: 12,
+                intensity: "Cao",
+                surplusAnalysis: "Nuôi trồng thủy sản công nghiệp tạo ra giá trị thặng dư qua kiểm soát môi trường sống, thức ăn công nghiệp, và dịch bệnh. Lao động 24/7 do tính chất sinh học của tôm/cá.",
+                factors: ["Rủi ro dịch bệnh", "Kiểm soát môi trường", "Thức ăn công nghiệp"]
+            },
+            
+            // CÁC NGÀNH KHÁC
+            {
+                id: 28,
+                title: "Luật sư",
+                category: "service",
+                salary: 40000000,
+                revenuePerEmployee: 800000000,
+                capitalIntensity: "low",
+                description: "Bảo vệ quyền tư hữu - lao động 'bảo vệ' hệ thống tư bản.",
+                exploitationRate: 100,
+                workingHours: 10,
+                intensity: "Cao",
+                surplusAnalysis: "Luật sư tạo ra giá trị thặng dư qua độc quyền kiến thức pháp luật phức tạp. Tuy nhiên, họ chủ yếu bảo vệ quan hệ tư hữu đã có, không tạo ra giá trị mới. Giá trị thặng dư phụ thuộc vào khả năng 'thắng kiện'.",
+                factors: ["Độc quyền kiến thức", "Phí tranh tụng", "Bảo vệ tư hữu"]
+            },
+            {
+                id: 29,
+                title: "Kế toán viên",
+                category: "finance",
+                salary: 12000000,
+                revenuePerEmployee: 150000000,
+                capitalIntensity: "low",
+                description: "Ghi chép và kiểm soát dòng tiền - 'ngôn ngữ của kinh doanh'.",
+                exploitationRate: 125,
+                workingHours: 8,
+                intensity: "Trung bình",
+                surplusAnalysis: "Kế toán là lao động 'cần thiết' cho quản lý tư bản nhưng không tạo ra giá trị mới. Giá trị thặng dư đến từ việc chuẩn hóa quy trình (phần mềm) và ép buộc làm việc mùa báo cáo tài chính.",
+                factors: ["Mùa báo cáo", "Chuẩn hóa phần mềm", "Trách nhiệm pháp lý"]
+            },
+            {
+                id: 30,
+                title: "Nhân viên Văn phòng (Admin)",
+                category: "service",
+                salary: 10000000,
+                revenuePerEmployee: 100000000,
+                capitalIntensity: "low",
+                description: "Quản lý thông tin nội bộ - lao động 'gián tiếp' cho sản xuất.",
+                exploitationRate: 0,
+                workingHours: 8,
+                intensity: "Thấp",
+                surplusAnalysis: "Lao động hành chính là 'chi phí quản lý' (faux frais) - cần thiết nhưng không tạo ra giá trị mới. Trong văn phòng hiện đại, họ thường bị 'bóc lột thời gian rảnh' qua việc giữ chân 8h dù công việc chỉ 4-5h.",
+                factors: ["Thời gian rảnh", "Chi phí quản lý", "Tự động hóa văn phòng"]
+            }
+        ];
+
+        // Utility functions
+        const formatCurrency = (amount) => {
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(amount);
+        };
+
+        const getExploitationColor = (rate) => {
+            if (rate === 0) return 'text-gray-400';
+            if (rate < 50) return 'text-green-400';
+            if (rate < 100) return 'text-yellow-400';
+            if (rate < 200) return 'text-orange-400';
+            return 'text-red-500';
+        };
+
+        const getExploitationLevel = (rate) => {
+            if (rate === 0) return 'Không/Khó đo';
+            if (rate < 50) return 'Thấp';
+            if (rate < 100) return 'Trung bình';
+            if (rate < 200) return 'Cao';
+            return 'Rất cao';
+        };
+
+        // Render job cards
+        function renderJobs(jobsToRender) {
+            const grid = document.getElementById('jobGrid');
+            const noResults = document.getElementById('noResults');
+            
+            if (jobsToRender.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+            
+            noResults.classList.add('hidden');
+            grid.innerHTML = jobsToRender.map(job => {
+                const surplusValue = job.revenuePerEmployee - (job.salary * 12) - (job.revenuePerEmployee * 0.3);
+                const displayRate = job.exploitationRate === 0 ? 'N/A' : job.exploitationRate + '%';
+                const barWidth = job.exploitationRate === 0 ? 0 : Math.min(job.exploitationRate, 100);
+                
+                return `
+                    <div class="card-hover bg-neutral-800 rounded-2xl p-6 border border-neutral-700 cursor-pointer group" onclick="openModal(${job.id})">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <span class="text-xs uppercase tracking-wider text-gray-500 mb-1 block">${getCategoryName(job.category)}</span>
+                                <h3 class="text-lg font-bold text-white group-hover:text-red-400 transition line-clamp-2">${job.title}</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-neutral-700 flex items-center justify-center text-xl">
+                                ${getCategoryIcon(job.category)}
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2 mb-4 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Thu nhập:</span>
+                                <span class="text-green-400 font-semibold">${formatCurrency(job.salary)}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Giá trị/năm:</span>
+                                <span class="text-blue-400 font-semibold">${job.revenuePerEmployee > 0 ? formatCurrency(job.revenuePerEmployee) : 'N/A'}</span>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-neutral-700 pt-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs text-gray-400">Tỷ suất bóc lột:</span>
+                                <span class="text-xl font-bold ${getExploitationColor(job.exploitationRate)}">${displayRate}</span>
+                            </div>
+                            <div class="w-full h-2 bg-neutral-700 rounded-full overflow-hidden">
+                                <div class="h-full exploitation-bar" style="width: ${barWidth}%"></div>
+                            </div>
+                            <div class="flex justify-between mt-2 text-xs text-gray-500">
+                                <span>${getExploitationLevel(job.exploitationRate)}</span>
+                                <span>${job.workingHours}h/ngày</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getCategoryName(category) {
+            const names = {
+                tech: 'Công nghệ',
+                manual: 'Lao động chân tay',
+                service: 'Dịch vụ',
+                creative: 'Sáng tạo',
+                healthcare: 'Y tế',
+                finance: 'Tài chính',
+                education: 'Giáo dục',
+                agriculture: 'Nông nghiệp'
+            };
+            return names[category] || category;
+        }
+
+        function getCategoryIcon(category) {
+            const icons = {
+                tech: '💻',
+                manual: '🔧',
+                service: '🛎️',
+                creative: '🎨',
+                healthcare: '🏥',
+                finance: '💰',
+                education: '📚',
+                agriculture: '🌾'
+            };
+            return icons[category] || '💼';
+        }
+
+        // Modal functionality
+        function openModal(jobId) {
+            const job = jobs.find(j => j.id === jobId);
+            if (!job) return;
+            
+            const modal = document.getElementById('detailModal');
+            const content = document.getElementById('modalContent');
+            
+            const annualSalary = job.salary * 12;
+            const capitalCost = job.revenuePerEmployee * 0.3;
+            const surplusValue = job.revenuePerEmployee - annualSalary - capitalCost;
+            const surplusPerHour = job.revenuePerEmployee > 0 ? surplusValue / (job.workingHours * 250) : 0;
+            const displaySurplus = job.revenuePerEmployee > 0 ? formatCurrency(surplusValue) : 'Không áp dụng';
+            const displaySurplusHour = job.revenuePerEmployee > 0 ? formatCurrency(surplusPerHour) + '/h' : 'N/A';
+            
+            content.innerHTML = `
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-sm mb-2 border border-red-500/20">${getCategoryName(job.category)}</span>
+                        <h2 class="text-3xl font-bold gradient-text mb-2">${job.title}</h2>
+                        <p class="text-gray-400">${job.description}</p>
+                    </div>
+                    <button onclick="closeModal()" class="text-gray-400 hover:text-white text-3xl">&times;</button>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-neutral-800 rounded-xl p-4 border border-neutral-700">
+                        <h4 class="text-sm text-gray-500 mb-2 uppercase">Cấu trúc Giá trị (W = c + v + m)</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">c (Tư liệu SX):</span>
+                                <span class="text-gray-300">${job.revenuePerEmployee > 0 ? formatCurrency(capitalCost) : 'N/A'}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">v (Lương/năm):</span>
+                                <span class="text-green-400">${formatCurrency(annualSalary)}</span>
+                            </div>
+                            <div class="flex justify-between border-t border-neutral-700 pt-2">
+                                <span class="text-gray-400">m (Thặng dư):</span>
+                                <span class="text-red-400 font-bold">${displaySurplus}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-neutral-800 rounded-xl p-4 border border-neutral-700">
+                        <h4 class="text-sm text-gray-500 mb-2 uppercase">Chỉ số Phân tích</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Tỷ suất bóc lột (m'):</span>
+                                <span class="${getExploitationColor(job.exploitationRate)} font-bold text-lg">${job.exploitationRate === 0 ? 'Không áp dụng' : job.exploitationRate + '%'}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Giá trị thặng dư/giờ:</span>
+                                <span class="text-orange-400">${displaySurplusHour}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Cường độ lao động:</span>
+                                <span class="text-white">${job.intensity}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-neutral-800 rounded-xl p-6 border border-neutral-700 mb-6">
+                    <h4 class="text-lg font-bold mb-3 text-white">Phân tích Lý luận Mác-xít</h4>
+                    <p class="text-gray-300 leading-relaxed mb-4">${job.surplusAnalysis}</p>
+                    
+                    <div class="mt-4">
+                        <h5 class="text-sm font-semibold text-gray-400 mb-2">Yếu tố tạo giá trị thặng dư:</h5>
+                        <div class="flex flex-wrap gap-2">
+                            ${job.factors.map(f => `<span class="px-3 py-1 bg-red-500/10 text-red-400 rounded-full text-sm border border-red-500/20">${f}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-red-900/20 to-orange-900/20 rounded-xl p-4 border border-red-500/20">
+                    <h4 class="font-bold text-red-400 mb-2">💡 Nhận định quan trọng</h4>
+                    <p class="text-sm text-gray-300">
+                        ${job.exploitationRate === 0 ? 
+                            'Công việc này nằm ngoài logic thị trường trực tiếp hoặc thuộc khu vực công. Giá trị của nó nằm ở tái sản xuất xã hội chứ không phải sinh lời trực tiếp.' : 
+                            'Mức lương cao không đồng nghĩa với ít bị bóc lột. Trong các ngành công nghệ/creative, mặc dù lương cao hơn công nhân chân tay, tỷ suất giá trị thặng dư (m/v) thường cao hơn do giá trị sản phẩm được nhân lên qua độc quyền và quy mô.'}
+                    </p>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Filter functionality
+        let currentFilter = 'all';
+        let searchTerm = '';
+
+        function filterJobs() {
+            let filtered = jobs;
+            
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(job => job.category === currentFilter);
+            }
+            
+            if (searchTerm) {
+                filtered = filtered.filter(job => 
+                    job.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    job.description.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            }
+            
+            renderJobs(filtered);
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchTerm = e.target.value;
+            filterJobs();
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-red-500/20', 'text-red-400', 'border-red-500/30');
+                    b.classList.add('bg-neutral-800', 'text-gray-400', 'border-neutral-700');
+                });
+                
+                btn.classList.remove('bg-neutral-800', 'text-gray-400', 'border-neutral-700');
+                btn.classList.add('active', 'bg-red-500/20', 'text-red-400', 'border-red-500/30');
+                
+                currentFilter = btn.dataset.filter;
+                filterJobs();
+            });
+        });
+
+        // Close modal on outside click
+        document.getElementById('detailModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeModal();
+        });
+
+        // Initialize
+        document.getElementById('jobCount').textContent = jobs.length;
+        renderJobs(jobs);
+
+        // Render industry stats
+        const categories = ['tech', 'manual', 'service', 'creative', 'healthcare', 'finance', 'education', 'agriculture'];
+        const categoryStats = categories.map(cat => {
+            const catJobs = jobs.filter(j => j.category === cat && j.exploitationRate > 0);
+            const avgRate = catJobs.length > 0 ? Math.round(catJobs.reduce((a, b) => a + b.exploitationRate, 0) / catJobs.length) : 0;
+            return { name: getCategoryName(cat), rate: avgRate };
+        }).filter(s => s.rate > 0).sort((a, b) => b.rate - a.rate);
+
+        document.getElementById('industryStats').innerHTML = categoryStats.map(stat => `
+            <div class="flex items-center gap-4">
+                <span class="text-gray-300 w-32 text-sm">${stat.name}</span>
+                <div class="flex-1 h-3 bg-neutral-800 rounded-full overflow-hidden">
+                    <div class="bg-gradient-to-r from-yellow-500 to-red-500 h-full rounded-full" style="width: ${Math.min(stat.rate/8, 100)}%"></div>
+                </div>
+                <span class="text-white font-bold w-16 text-right">${stat.rate}%</span>
+            </div>
+        `).join('');
+
+        // Distribution stats
+        const distribution = [
+            { label: 'Rất cao (>200%)', count: jobs.filter(j => j.exploitationRate > 200).length, color: 'bg-red-500' },
+            { label: 'Cao (100-200%)', count: jobs.filter(j => j.exploitationRate >= 100 && j.exploitationRate <= 200).length, color: 'bg-orange-500' },
+            { label: 'Trung bình (50-100%)', count: jobs.filter(j => j.exploitationRate >= 50 && j.exploitationRate < 100).length, color: 'bg-yellow-500' },
+            { label: 'Thấp (<50%)', count: jobs.filter(j => j.exploitationRate > 0 && j.exploitationRate < 50).length, color: 'bg-green-500' },
+            { label: 'Không áp dụng', count: jobs.filter(j => j.exploitationRate === 0).length, color: 'bg-gray-500' }
+        ];
+
+        document.getElementById('distributionStats').innerHTML = distribution.map(d => `
+            <div class="flex items-center justify-between p-3 bg-neutral-800 rounded-lg">
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 rounded-full ${d.color}"></div>
+                    <span class="text-gray-300 text-sm">${d.label}</span>
+                </div>
+                <span class="text-white font-bold">${d.count} nghề</span>
+            </div>
+        `).join('');
+    </script>
+</body>
+</html>
+<p class="text-sm">Trang web mang tính chất học thuật và giáo dục | © 2026</p>
